@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <!-- In the picture's own units, so a filled shape on top matches the background exactly. -->
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="256">
+      <stop offset="0" stop-color="#2F7FD0"/>
+      <stop offset="1" stop-color="#0061A4"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <!-- Smaller about the middle, and five to the left: the ring and the knob weigh on the right.
+       The line keeps its width of 10. -->
+  <g transform="translate(128 128) scale(0.88) translate(-128 -128) translate(-5 1)" fill="url(#bg)" stroke="#FFFFFF" stroke-width="11.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- shield: a bean, its hump to the top right, behind the ring -->
+    <path d="M79 170 C 51 160, 31 142, 31.8 118 C 33 90, 59 70, 93 70 C 115 70, 131 58, 147 46 C 163 34, 191 30, 211 44 C 231 60, 229 98, 211 130 Z"/>
+    <!-- ring -->
+    <circle cx="147" cy="155" r="68"/>
+    <!-- teat's foot, seen through the ring -->
+    <circle cx="147" cy="157" r="38"/>
+    <path d="M115 171 Q 149 168 181 148.4" fill="none"/>
+    <!-- knob -->
+    <circle cx="133" cy="115" r="29"/>
+  </g>
+</svg>

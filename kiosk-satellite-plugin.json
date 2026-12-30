@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "intercom-babymonitor",
+  "name": "Intercom Baby Monitor",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "minAndroidSdk": 26,
+  "minAppVersion": "2026.12.28",
+  "entryClass": "me.meiser79.babymonitor.BabyMonitorPlugin",
+  "description": "Turns the kiosk into a baby monitor: listeners hear the room without an intercom call, so the screensaver, Now Playing and the music stay. The kiosk can listen to another kiosk's room too.",
+  "author": "meiser79",
+  "license": "Apache-2.0",
+  "icon": "icon.png",
+  "capabilities": [
+    "microphone",
+    "overlay",
+    "entities",
+    "host.read"
+  ],
+  "settings": [
+    {
+      "key": "language",
+      "type": "select",
+      "title": "Language",
+      "options": [
+        "English",
+        "Deutsch"
+      ],
+      "default": "English",
+      "description": "The language of what the plugin shows on the kiosk. The Plugin Manager and Home Assistant stay in English."
+    },
+    {
+      "key": "allow",
+      "type": "boolean",
+      "title": "Allow listening",
+      "default": false,
+      "description": "Lets listeners on the network hear this room. While it is off or the intercom key is empty, the plugin opens no port."
+    },
+    {
+      "key": "key",
+      "type": "secret",
+      "title": "Intercom key",
+      "default": "",
+      "description": "Paste the intercom key from Settings > Intercom here. Listeners need a token signed with it, and this kiosk signs with it to listen to another."
+    },
+    {
+      "key": "port",
+      "type": "number",
+      "title": "Port",
+      "default": 2360,
+      "min": 1024,
+      "max": 65535,
+      "step": 1,
+      "input": "field",
+      "description": "The port listeners connect to."
+    },
+    {
+      "key": "encrypt",
+      "type": "boolean",
+      "title": "Encrypt",
+      "default": false,
+      "description": "Listeners connect with TLS, like the intercom with Encrypt communications. Listeners, and kiosks listening to this one, must be set the same way."
+    },
+    {
+      "key": "roomGain",
+      "type": "number",
+      "title": "Room gain",
+      "default": 12,
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": " dB",
+      "description": "How much the room is raised at most for listeners, and this kiosk's voice when it talks back. Kiosks hear differently: turn it down on one whose room comes too loud, up on a quiet one."
+    },
+    {
+      "key": "talkVolume",
+      "type": "number",
+      "title": "Talk-back volume",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": " %",
+      "description": "How loud a listener's voice plays on this kiosk, as a share of the kiosk's volume. The intercom's own volume does not apply."
+    },
+    {
+      "key": "listenTo",
+      "type": "string",
+      "title": "Listen to",
+      "default": "",
+      "choices": "plugin",
+      "emptyText": "No other kiosk on the network runs this plugin with Allow listening on yet.",
+      "description": "Another kiosk whose room this kiosk plays, one at a time. It needs the same intercom key. Home Assistant can choose it too. Hold Talk on the indicator to talk back. A touch on the room's name stops the alarm, or else stops listening."
+    },
+    {
+      "key": "listenVolume",
+      "type": "number",
+      "title": "Room volume",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": " %",
+      "description": "How loud the room listened to plays, as a share of the kiosk's volume."
+    }
+  ],
+  "commands": [
+    {
+      "id": "listen",
+      "title": "Listen"
+    },
+    {
+      "id": "stop",
+      "title": "Stop"
+    }
+  ]
+}
